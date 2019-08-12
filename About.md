@@ -1,1 +1,0 @@
-FlashLFQ is a label-free quantification algorithm for LC-MS/MS proteomics experiments.
