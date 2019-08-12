@@ -1,1 +1,1 @@
-Welcome to the FlashLFQ wiki!
+FlashLFQ is a label-free quantification algorithm for LC-MS/MS proteomics experiments.
