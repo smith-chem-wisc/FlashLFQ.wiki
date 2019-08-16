@@ -33,5 +33,5 @@ Click the "Run FlashLFQ" button.
 After a couple of minutes, FlashLFQ should finish and you should have a list of quantified peptides and proteins, along with statistical significance for the protein fold-changes.
 **TODO**
 
-The output folder contains a list of FlashLFQ's settings. To accurately reproduce FlashLFQ's quantification, you should use the settings specified in this file.
+The output folder contains a list of FlashLFQ's settings in a file called `FlashLfqSettings.toml` It is a plain text file that can be edited in, for example, Notepad. At some point, you may wish to reproduce someone else's quantitative analysis (or someone may wish to reproduce yours). This settings file provides a means to do so.
 ![](https://user-images.githubusercontent.com/24705713/63197670-0a033b00-c03e-11e9-8893-30feafa5a0b2.png)
