@@ -19,7 +19,7 @@
 
 **Only quantify identified charge** - FlashLFQ quantifies all charges for a given identification, even if it was not identified in those charges specifically. For example, if a peptide is fragmented in the +2 charge state, FlashLFQ will look for charge +3, etc. You can disable this behavior by enabling this setting; the result will be quantification for only the identified charge.
 
-**Require MS/MS identification in condition** - This is used for match-between-runs only. 
+**Require MS/MS identification in condition** - This is used for match-between-runs only. Enabling this setting will prevent FlashLFQ from matching peptides from proteins that were not observed in a particular condition. For example, in the "normal vs. tumor" example above, if a protein is not observed in the "normal" samples, then peptides from that protein would not be matched from the "tumor" runs onto the "normal" runs. This generally results in lower sensitivity and is not recommended. This setting is for users who prefer more missing values instead of "noise" or "background"-level match-between-runs intensities.
 
 **Isotope PPM tolerance** - The mass tolerance in parts per million of isotope peaks (e.g., M+1, M+2 peaks). Usually 5ppm is sufficient.
 
@@ -27,6 +27,6 @@
 
 **Maximum MBR window (minutes)** - 
 
-**MCMC Iterations** - This is used for the Bayesian statistical analysis only.
+**MCMC Iterations** - This is used for the Bayesian statistical analysis only. This is the number of iterations to perform for the Markov-Chain Monte Carlo sampler. A larger number of iterations will result in a slower but more precise analysis of the protein fold-change, the PEP, and the FDR. Typically, there is more variance in the estimate of these values for proteins that have relatively few fold-change measurements. The default number of MCMC iterations is set to 3000.
 
 **MCMC Random Seed** - This is used for the Bayesian statistical analysis only.
