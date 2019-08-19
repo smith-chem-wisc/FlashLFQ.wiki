@@ -25,7 +25,7 @@
 
 **Number of isotopes required** - The number of isotopic peaks required to detect an isotopic envelope. This is set to 2 by default, but can be increased.
 
-**Maximum MBR window (minutes)** - 
+**Maximum MBR window (minutes)** - The retention-time error allowed in match-between runs. This is not the systematic time shift, but a sort of "variance" or "error" in the retention time allowed.
 
 **MCMC Iterations** - This is used for the Bayesian statistical analysis only. This is the number of iterations to perform for the Markov-Chain Monte Carlo sampler. A larger number of iterations will result in a slower but more precise analysis of the protein fold-change, the PEP, and the FDR. Typically, there is more variance in the estimate of these values for proteins that have few (<5) fold-change measurements. The default number of MCMC iterations is set to 3000.
 
