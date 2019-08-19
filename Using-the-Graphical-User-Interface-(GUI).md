@@ -1,1 +1,1 @@
-Coming soon.
+Please see the [vignette](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Vignettes).
