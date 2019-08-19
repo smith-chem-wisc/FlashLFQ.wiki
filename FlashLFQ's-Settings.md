@@ -27,6 +27,6 @@
 
 **Maximum MBR window (minutes)** - 
 
-**MCMC Iterations** - This is used for the Bayesian statistical analysis only. This is the number of iterations to perform for the Markov-Chain Monte Carlo sampler. A larger number of iterations will result in a slower but more precise analysis of the protein fold-change, the PEP, and the FDR. Typically, there is more variance in the estimate of these values for proteins that have relatively few fold-change measurements. The default number of MCMC iterations is set to 3000.
+**MCMC Iterations** - This is used for the Bayesian statistical analysis only. This is the number of iterations to perform for the Markov-Chain Monte Carlo sampler. A larger number of iterations will result in a slower but more precise analysis of the protein fold-change, the PEP, and the FDR. Typically, there is more variance in the estimate of these values for proteins that have few (<5) fold-change measurements. The default number of MCMC iterations is set to 3000.
 
 **MCMC Random Seed** - This is used for the Bayesian statistical analysis only.
