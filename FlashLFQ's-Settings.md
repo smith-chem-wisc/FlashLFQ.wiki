@@ -7,11 +7,11 @@
 
 **Use shared peptides for protein quantification** - Some peptide sequences can be shared between proteins. In this case, if a peptide is changing in abundance by a large amount, it is not clear which protein is changing. Most analyses do not use shared peptides for quantification for this reason. One caveat to this setting is that FlashLFQ only knows about the proteins that are input along with the identification. Some search programs (e.g., Morpheus) only report a single protein (or a subset of their parent proteins) per peptide. In these cases, peptides are sometimes inappropriately marked as "not shared" when they should technically be marked "shared". 
 
-**Bayesian Protein Fold-Change Analysis** - This estimates each protein's fold-change relative to some control using Bayesian statistics. It also provides a measure of statistical confidence, the "posterior error probability" (PEP). The PEP is the probability that a protein's fold change is below the specified value (the fold-change cutoff). See [the Bayesian statistical analysis](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Bayesian-Protein-Fold-Change-Analysis) page for more info.
+**Bayesian Protein Fold-Change Analysis** - This estimates each protein's fold-change relative to some control using Bayesian statistics. It also provides a measure of statistical confidence, the "posterior error probability" (PEP). The PEP is the probability that a protein's fold change is below the specified value (the fold-change cutoff). See the [Bayesian statistical analysis](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Bayesian-Protein-Fold-Change-Analysis) page for more info.
 
-**Control Condition** - The condition to calculate protein fold-changes relative to, if performing the Bayesian fold-change analysis. For example, if you want to determine which proteins are changing in abundance in tumor samples compared to normal tissue, you would set "normal" to be your control condition. "tumor" would be the treatment condition.
+**Control Condition** - This is used for the Bayesian statistical analysis only. The condition to calculate protein fold-changes relative to, if performing the Bayesian fold-change analysis. For example, if you want to determine which proteins are changing in abundance in tumor samples compared to normal tissue, you would set "normal" to be your control condition. "tumor" would be the treatment condition.
 
-**Fold-change cutoff** - The protein fold-change that is considered to be not important, or noise. FlashLFQ can estimate a fold-change cutoff for you from the data, or you can input your own.
+**Fold-change cutoff** - This is used for the Bayesian statistical analysis only. The protein fold-change that is considered to be not important, or noise. FlashLFQ can estimate a fold-change cutoff for you from the data, or you can input your own.
 
 ## **Advanced Settings**
 
