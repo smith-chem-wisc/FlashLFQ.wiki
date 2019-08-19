@@ -2,8 +2,7 @@
 
 This page will walk you through using the FlashLFQ graphical user interface (GUI) with a standard set of files we have provided.
 
-First, click [this link](https://github.com/smith-chem-wisc/FlashLFQ/releases/latest) to view the latest release of FlashLFQ. Download FlashLFQ by clicking "FlashLFQ.zip" and extract the files to a folder:
-https://github.com/smith-chem-wisc/FlashLFQ/releases
+First, click [this link](https://github.com/smith-chem-wisc/FlashLFQ/releases/latest) to view the latest release of FlashLFQ. Download FlashLFQ by clicking "FlashLFQ.zip" and extract the files to a folder.
 
 Then, download the vignette files:
 https://uwmadison.box.com/s/w9bifgj7q8kwn9019r3b8u2y19n7hd2h
