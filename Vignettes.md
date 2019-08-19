@@ -12,31 +12,66 @@ There are two spectra files in Thermo .raw format: `09-04-18_EcoliSpikeInSingleS
 We will provide FlashLFQ with a list of peptides identified in the samples. FlashLFQ will quantify those peptides, then  quantify the proteins associated with those peptides. The peptides were identified with [MetaMorpheus](https://github.com/smith-chem-wisc/MetaMorpheus).
 
 In the FlashLFQ folder, open GUI.exe. You should see a screen like this:
-![](https://user-images.githubusercontent.com/24705713/63277273-a742b700-c26a-11e9-8494-da7789fc08f2.png)
+<p align="center">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63277273-a742b700-c26a-11e9-8494-da7789fc08f2.png">
+</p>
 
 On the left hand side, navigate to "Identifications". Find the `AllPSMs.psmtsv` file in the `FlashLFQVignette\MetaMorpheus Search Results\Task1-SearchTask` folder. You can either drag and drop this file into the FlashLFQ program or click the "Add identifications" button to browse to it. Once you've added the identification file, your screen should now look like this:
-![](https://user-images.githubusercontent.com/24705713/63277214-8f6b3300-c26a-11e9-827f-8e8e6b23ca37.png)
+<p align="center">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63277214-8f6b3300-c26a-11e9-827f-8e8e6b23ca37.png">
+</p>
 
 Navigate to the Spectra tab on the left. Add the two .raw spectra files into FlashLFQ by drag-and-drop or browsing via the "Add Spectra" button. Your screen should look like this:
-![](https://user-images.githubusercontent.com/24705713/63277264-a3169980-c26a-11e9-89f1-a168661a4ba9.png)
+<p align="center">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63277264-a3169980-c26a-11e9-89f1-a168661a4ba9.png">
+</p>
 
 You will now need to specify the experimental design. This is needed to perform the normalization and statistical analysis steps in FlashLFQ. It also helps match-between-runs. If you do not want use these features of FlashLFQ, you can skip the experimental design step.
 
 The cells under "Condition", "Sample", "Fraction", and "Replicate" are editable. FlashLFQ's statistical analysis determines the change in protein abundance between conditions. Thus, we will make each file its own condition, with one sample per condition. Change the "SingleShot1x" file's condition to something like "Ecoli 1x" and the "SingleShot2x" file's condition to something like "Ecoli 2x". Change both sample numbers to "1" (meaning that they are sample #1 of their respective conditions).
 
 Your screen should look like this:
-![](https://user-images.githubusercontent.com/24705713/63197639-f6f06b00-c03d-11e9-912d-077cd03611ec.png)
+<p align="center">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63197639-f6f06b00-c03d-11e9-912d-077cd03611ec.png">
+</p>
 
 Navigate to "Settings" on the left. This is the area that specifies FlashLFQ's run settings. In this analysis, we will perform intensity normalization, match-between-runs, and the Bayesian statistical analysis. Check these boxes. The "Control Condition" is the condition to quantify the change in protein abundance relative to; in this case, we want to know which proteins are changing in the 2x sample relative to the 1x sample, so we will select the "Ecoli 1x" condition as the control. The fold-change cutoff in log2 units is what is considered to be "noise" (biological and technical). You can specify this manually or have FlashLFQ determine a cutoff for you. I have chosen a manual cutoff of 0.2 here.
 
 Your screen should look like this:
-![](https://user-images.githubusercontent.com/24705713/63277370-d527fb80-c26a-11e9-8498-aad874eb48fb.png)
+<p align="center">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63277370-d527fb80-c26a-11e9-8498-aad874eb48fb.png">
+</p>
 
 Finally, navigate to the "Run" tab on the left. An output directory should be specified, but if you would like to change it you may do so. Then click the "Run FlashLFQ" button.
-![](https://user-images.githubusercontent.com/24705713/63197661-0079d300-c03e-11e9-9049-a626fa76bfbd.png)
+<p align="center">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63197661-0079d300-c03e-11e9-9049-a626fa76bfbd.png">
+</p>
 
 After a couple of minutes, FlashLFQ should finish and you should have a list of quantified peptides and proteins (along with statistical significance for the protein fold-changes).
-![](https://user-images.githubusercontent.com/24705713/63278683-5ed8c880-c26d-11e9-9a05-f5a9e405e461.png)
+<p align="center">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63278683-5ed8c880-c26d-11e9-9a05-f5a9e405e461.png">
+</p>
 
 The output folder contains a list of FlashLFQ's settings in a file called `FlashLfqSettings.toml` It is a plain text file that can be edited in, for example, Notepad. At some point, you may wish to reproduce someone else's quantitative analysis (or someone may wish to reproduce yours). This settings file provides a means to do so.
-![](https://user-images.githubusercontent.com/24705713/63197670-0a033b00-c03e-11e9-8893-30feafa5a0b2.png)
+<p align="center">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63197670-0a033b00-c03e-11e9-8893-30feafa5a0b2.png">
+</p>
+
+
+
+There are many ways to analyze FlashLFQ's quantitative output. A few examples are provided here. Plots were generated using OriginLab.
+
+Fold-change boxplots (only proteins with >1 fold-change measurement were plotted):
+<p align="center">
+  <img width="500" src="https://user-images.githubusercontent.com/24705713/63281860-3d7adb00-c273-11e9-80af-9b6ac82219f8.PNG">
+</p>
+
+Sensitivity vs. Specificity curve (only proteins with >1 fold-change measurement were plotted):
+<p align="center">
+  <img width="500" src="https://user-images.githubusercontent.com/24705713/63281868-410e6200-c273-11e9-8abe-41a834f556a5.PNG">
+</p>
+
+Volcano plot:
+<p align="center">
+  <img width="500" src="https://user-images.githubusercontent.com/24705713/63281873-44095280-c273-11e9-8ec9-cc14daf8ce50.PNG">
+</p>
