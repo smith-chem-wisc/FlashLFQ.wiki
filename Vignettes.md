@@ -2,7 +2,7 @@
 
 This page will walk you through using the FlashLFQ graphical user interface (GUI) with a standard set of files we have provided.
 
-First, click [this link](https://github.com/smith-chem-wisc/FlashLFQ/releases/latest) to view the latest release of FlashLFQ. Download FlashLFQ by clicking "FlashLFQ.zip" and extract the files to a folder.
+First, click [this link](https://github.com/smith-chem-wisc/FlashLFQ/releases/latest) to view the latest release of FlashLFQ. Download FlashLFQ by clicking "FlashLFQ.zip" and extract the files to a folder. You do not need to install anything; just open FlashLFQ by starting GUI.exe.
 
 Then, download the vignette files:
 https://uwmadison.box.com/s/w9bifgj7q8kwn9019r3b8u2y19n7hd2h
@@ -11,19 +11,19 @@ There are two spectra files in Thermo .raw format: `09-04-18_EcoliSpikeInSingleS
 
 We will provide FlashLFQ with a list of peptides identified in the samples. FlashLFQ will quantify those peptides, then  quantify the proteins associated with those peptides. The peptides were identified with [MetaMorpheus](https://github.com/smith-chem-wisc/MetaMorpheus).
 
-In the FlashLFQ folder, open GUI.exe. You should see a screen like this:
+In the FlashLFQ folder, start GUI.exe. You should see a screen like this:
 <p align="center">
-  <img width="600" src="https://user-images.githubusercontent.com/24705713/63277273-a742b700-c26a-11e9-8494-da7789fc08f2.png">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63293913-b5a2ca00-c28e-11e9-93e1-e389b830c422.png">
 </p>
 
 On the left hand side, navigate to "Identifications". Find the `AllPSMs.psmtsv` file in the `FlashLFQVignette\MetaMorpheus Search Results\Task1-SearchTask` folder. You can either drag-and-drop this file into the FlashLFQ program or click the "Add identifications" button to browse to it. Once you've added the identification file, your screen should now look like this:
 <p align="center">
-  <img width="600" src="https://user-images.githubusercontent.com/24705713/63277214-8f6b3300-c26a-11e9-827f-8e8e6b23ca37.png">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63293831-960ba180-c28e-11e9-9e1d-886d71f30f3f.png">
 </p>
 
 Navigate to the Spectra tab on the left. Add the two .raw spectra files into FlashLFQ by drag-and-drop or browsing via the "Add Spectra" button. Your screen should look like this:
 <p align="center">
-  <img width="600" src="https://user-images.githubusercontent.com/24705713/63277264-a3169980-c26a-11e9-89f1-a168661a4ba9.png">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63293900-ade32580-c28e-11e9-9a03-df7d0241b766.png">
 </p>
 
 You will now need to specify the experimental design. This is needed to perform the normalization and statistical analysis steps in FlashLFQ. It also helps match-between-runs. If you do not want use these features of FlashLFQ, you can skip the experimental design step.
@@ -32,22 +32,27 @@ The cells under "Condition", "Sample", "Fraction", and "Replicate" are editable.
 
 Your screen should look like this:
 <p align="center">
-  <img width="600" src="https://user-images.githubusercontent.com/24705713/63197639-f6f06b00-c03d-11e9-912d-077cd03611ec.png">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63293907-b20f4300-c28e-11e9-90ee-cda37f4fb70e.png">
 </p>
 
 Navigate to "Settings" on the left. This is the area that specifies FlashLFQ's run settings. In this analysis, we will perform intensity normalization, match-between-runs, and the Bayesian statistical analysis. Check these boxes. The "Control Condition" is the condition to quantify the change in protein abundance relative to; in this case, we want to know which proteins are changing in the 2x sample relative to the 1x sample, so we will select the "Ecoli 1x" condition as the control. The fold-change cutoff in log2 units is what is considered to be "noise" (biological and technical). You can specify this manually or have FlashLFQ determine a cutoff for you. I have chosen a manual cutoff of 0.2 here.
 
 Your screen should look like this:
 <p align="center">
-  <img width="600" src="https://user-images.githubusercontent.com/24705713/63277370-d527fb80-c26a-11e9-8498-aad874eb48fb.png">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63293890-a885db00-c28e-11e9-99a8-6d7ecea61950.png">
 </p>
 
 Finally, navigate to the "Run" tab on the left. An output directory should be specified, but if you would like to change it you may do so. Then click the "Run FlashLFQ" button.
 <p align="center">
-  <img width="600" src="https://user-images.githubusercontent.com/24705713/63197661-0079d300-c03e-11e9-9049-a626fa76bfbd.png">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63293876-a28ffa00-c28e-11e9-9458-a9c82ef32859.png">
 </p>
 
-After a couple of minutes, FlashLFQ should finish and you should have a list of quantified peptides and proteins (along with statistical significance for the protein fold-changes).
+After a couple of minutes, FlashLFQ should finish.
+<p align="center">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63293864-9dcb4600-c28e-11e9-950c-fd6b0ce5dde7.png">
+</p>
+
+In the output folder, you should have a list of quantified chromatographic peaks, peptides, and proteins (along with statistical significance for the protein fold-changes).
 <p align="center">
   <img width="600" src="https://user-images.githubusercontent.com/24705713/63278683-5ed8c880-c26d-11e9-9a05-f5a9e405e461.png">
 </p>
@@ -56,7 +61,6 @@ The output folder contains a list of FlashLFQ's settings in a file called `Flash
 <p align="center">
   <img width="600" src="https://user-images.githubusercontent.com/24705713/63197670-0a033b00-c03e-11e9-8893-30feafa5a0b2.png">
 </p>
-
 
 
 There are many ways to analyze FlashLFQ's quantitative output. A few examples are provided here. Plots were generated using OriginLab.
