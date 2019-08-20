@@ -30,7 +30,7 @@ Your screen should look like this:
 
 You will now need to specify the experimental design. This is needed to perform the normalization and statistical analysis steps in FlashLFQ. It also helps match-between-runs. If you do not want use these features of FlashLFQ, you can skip the experimental design step.
 
-The cells under "Condition", "Sample", "Fraction", and "Replicate" are editable. FlashLFQ's statistical analysis determines the change in protein abundance between conditions. In this analysis, we want to determine the change in protein abundance between the "Ecoli 1x" sample and the "Ecoli 2x" sample. Thus, we will define these two conditions, with one sample per condition. Change the "SingleShot1x" file's condition to something like "Ecoli 1x" and the "SingleShot2x" file's condition to something like "Ecoli 2x". Change both sample numbers to "1" (meaning that they are sample #1 of their respective conditions).
+The cells under "Condition", "Sample", "Fraction", and "Replicate" are editable. FlashLFQ's statistical analysis determines the change in protein abundance between conditions. In this analysis, we want to determine the change in protein abundance between the "Ecoli 1x" sample and the "Ecoli 2x" sample. Thus, we will define these two conditions, with one sample per condition. Change the `SingleShot1x` file's condition to something like "Ecoli 1x" and the `SingleShot2x` file's condition to something like "Ecoli 2x". Change both sample numbers to "1" (meaning that they are sample #1 of their respective conditions).
 
 Your screen should look like this:
 <p align="center">
