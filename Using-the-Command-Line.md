@@ -2,7 +2,7 @@ At minimum, the --idt (the identification file) and --rep (the spectra file repo
 
 If you want to normalize results or use the statistical analysis using the command-line, you must create an experimental design TSV file and place it in the directory with your spectra files (see [Experimental Design](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Experimental-Design) wiki page).
 
-## Windows (.NET Framework)
+## Windows
 To use the FlashLFQ standalone command-line version, run the "CMD.exe" program with command-line arguments. 
 
 Preferably, when specifying a filepath, use the absolute file path inside of quotes.
