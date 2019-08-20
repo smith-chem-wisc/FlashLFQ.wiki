@@ -1,1 +1,1 @@
-Please see the [vignette](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Vignettes).
+Please see the [vignette](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Vignettes) for a walkthrough of how to use FlashLFQ's graphical user interface. See the [settings](https://github.com/smith-chem-wisc/FlashLFQ/wiki/FlashLFQ's-Settings) page for a description of FlashLFQ's settings.
