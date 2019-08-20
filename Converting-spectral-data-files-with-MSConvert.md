@@ -7,6 +7,7 @@ FlashLFQ supports reading .mzML and Thermo .raw file formats. If you are using a
 
 Some notes:
 * FlashLFQ cannot read numpress compressed data. Do not select these options.
+* The screenshot below is from MSConvert version 3.0.10922.
 
 <p align="center">
   <img width="500" src="https://user-images.githubusercontent.com/24705713/63366401-446f1f80-c33f-11e9-8685-1f2e22c6fec5.png">
