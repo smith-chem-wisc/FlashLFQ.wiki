@@ -14,7 +14,7 @@ Preferably, when specifying a filepath, use the absolute file path inside of quo
 ## Linux
 FlashLFQ is best run in Linux via .NET Core. You can also use Mono, though historically there have been RAM issues. You can run the .NET Core version of FlashLFQ with the "dotnet CMD.dll" command.
 
-NOTE: On Linux, absolute file paths do not currently work. See Issue #71.
+NOTE: On Linux, absolute file paths do not currently work. See [Issue #71](https://github.com/smith-chem-wisc/FlashLFQ/issues/71).
 
 **Example:**
 
