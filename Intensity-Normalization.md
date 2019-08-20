@@ -2,8 +2,8 @@ FlashLFQ's intensity normalization is fairly straightforward for non-fractionate
 
 The way this works in FlashLFQ is:
 1. A sample is chosen as the reference sample (the first sample of the first condition, conditions in alphabetical order)
-2. The sample's peptide's are compared to the other samples, pairwise
-3. The pair of samples has a list of peptides in common
+2. The sample's peptide's are compared to each other sample, one at a time (pairwise)
+3. A list of peptides that have non-zero intensities in both samples is generated
 4. The median peptide fold-change is found
 5. Every peptide's intensity in sample B is multiplied by 1/(median change)
 
