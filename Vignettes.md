@@ -21,7 +21,9 @@ On the left hand side, navigate to "Identifications". Find the `AllPSMs.psmtsv` 
   <img width="600" src="https://user-images.githubusercontent.com/24705713/63293831-960ba180-c28e-11e9-9e1d-886d71f30f3f.png">
 </p>
 
-Navigate to the Spectra tab on the left. Add the two .raw spectra files into FlashLFQ by drag-and-drop or browsing via the "Add Spectra" button. Your screen should look like this:
+Navigate to the Spectra tab on the left. Add the two .raw spectra files into FlashLFQ by drag-and-drop or browsing via the "Add Spectra" button. A window asking you to accept Thermo's licence to use its RawFileReader software may appear. RawFileReader is used by FlashLFQ to read Thermo .raw files in their native form. Accept the licence to continue.
+
+Your screen should look like this:
 <p align="center">
   <img width="600" src="https://user-images.githubusercontent.com/24705713/63293900-ade32580-c28e-11e9-9a03-df7d0241b766.png">
 </p>
