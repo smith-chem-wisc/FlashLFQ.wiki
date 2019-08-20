@@ -3,7 +3,7 @@ Currently, FlashLFQ accepts the following file formats:
 * **Morpheus** .tsv
 * **MaxQuant** msms.txt
 * **PeptideShaker** .tabular
-* Generic tab-delimited .txt or .tsv
+* **Generic** tab-delimited .txt or .tsv
 
 For examples of these file formats, see: **TODO**
 
@@ -42,16 +42,16 @@ The first line of the text file should contain column headers identifying what e
 
 The following headers are required in the list of MS/MS identifications:
 
-File Name - With or without file extension (e.g. MyFile or MyFile.mzML)
+* File Name - With or without file extension (e.g. MyFile or MyFile.mzML)
 
-Base Sequence - Should only contain an amino acid sequence (e.g., PEPTIDE and not PEPT[Phosphorylation]IDE
+* Base Sequence - Should only contain an amino acid sequence (e.g., PEPTIDE and not PEPT[Phosphorylation]IDE
 
-Full Sequence - Modified sequence. Can contain any characters (e.g., PEPT[Phosphorylation]IDE is fine), but must be consistent between the same peptidoform to get accurate results
+* Full Sequence - Modified sequence. Can contain any characters (e.g., PEPT[Phosphorylation]IDE is fine), but must be consistent between the same peptidoform to get accurate results
 
-Peptide Monoisotopic Mass - Theoretical monoisotopic mass, including modification mass
+* Peptide Monoisotopic Mass - Theoretical monoisotopic mass, including modification mass
 
-Scan Retention Time - MS/MS identification scan retention time
+* Scan Retention Time - MS/MS identification scan retention time in minutes
 
-Precursor Charge - Charge of the ion selected for MS/MS resulting in the identification
+* Precursor Charge - Charge of the ion selected for MS/MS resulting in the identification. Use the number only (e.g., "3" and not "+3")
 
-Protein Accession - Protein accession(s) for the peptide
+* Protein Accession - Protein accession(s) for the peptide. It is important to list all of the parent protein options if you want the "shared peptides" to be accurate.
