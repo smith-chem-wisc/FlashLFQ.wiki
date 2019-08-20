@@ -8,6 +8,7 @@ To use the FlashLFQ standalone command-line version, run the "CMD.exe" program w
 Preferably, when specifying a filepath, use the absolute file path inside of quotes.
 
 **Example:**
+
 `CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5 --chg false`
 
 ## Linux
@@ -15,5 +16,6 @@ FlashLFQ is best run in Linux via .NET Core. You can also use Mono, though histo
 
 NOTE: On Linux, absolute file paths do not currently work. See Issue #71.
 
-Example:
-dotnet CMD.dll --idt C:/MyFolder/msms.txt --rep C:/MyFolder --ppm 5 --chg false
+**Example:**
+
+`dotnet CMD.dll --idt C:/MyFolder/msms.txt --rep C:/MyFolder --ppm 5 --chg false`
