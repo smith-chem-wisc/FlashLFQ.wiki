@@ -69,7 +69,7 @@ There are many ways to analyze FlashLFQ's quantitative output. A few examples ar
 
 **Volcano plot**:
 <p align="center">
-  <img width="500" src="https://user-images.githubusercontent.com/24705713/63281873-44095280-c273-11e9-8ec9-cc14daf8ce50.PNG">
+  <img width="500" src="https://user-images.githubusercontent.com/24705713/63362619-be9ba600-c337-11e9-965d-da299450034f.PNG">
 </p>
 
 **Fold-change boxplots** (only proteins with >1 fold-change measurement were plotted):
@@ -79,5 +79,5 @@ There are many ways to analyze FlashLFQ's quantitative output. A few examples ar
 
 **Sensitivity vs. Specificity curve** (only proteins with >1 fold-change measurement were plotted):
 <p align="center">
-  <img width="500" src="https://user-images.githubusercontent.com/24705713/63281868-410e6200-c273-11e9-8abe-41a834f556a5.PNG">
+  <img width="500" src="https://user-images.githubusercontent.com/24705713/63362607-bba0b580-c337-11e9-9175-e0a4c968c5d6.PNG">
 </p>
