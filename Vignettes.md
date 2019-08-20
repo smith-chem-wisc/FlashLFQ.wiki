@@ -1,5 +1,3 @@
-`**This page is under construction.**`
-
 This page will walk you through using the FlashLFQ graphical user interface (GUI) with a standard set of files we have provided.
 
 First, click [this link](https://github.com/smith-chem-wisc/FlashLFQ/releases/latest) to view the latest release of FlashLFQ. Download FlashLFQ by clicking "FlashLFQ.zip" and extract the files to a folder. You do not need to install anything; just open FlashLFQ by starting GUI.exe.
