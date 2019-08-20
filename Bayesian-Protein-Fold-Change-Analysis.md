@@ -28,7 +28,7 @@ First, we generate a list of fold-change measurements for the list of peptides t
 
 **[TODO: figure]**
 
-The parameter that is of most interest to us is the mean; we want to know if the mean is greater than the noise, and with what probability. The probability that the protein's fold-change is noise is simply the number of iterations in which the mean fell below the cutoff divided by the total number of iterations. So if 1000 out of the 3000 generated t-distributions fell below the fold-change cutoff, the PEP is ~0.333.
+The parameter that is of most interest to us is the mean; we want to know if the mean is greater than the noise, and with what probability. The probability that the protein's fold-change is noise is simply the number of iterations in which the mean fell below the cutoff divided by the total number of iterations. So if 1000 out of the 3000 generated t-distributions' means fell below the fold-change cutoff, the PEP is ~0.333.
 
 However, there is reason to be skeptical. If there are only 2 measurements of the protein's fold-change, then we would be much less likely to believe that a protein is significantly changing compared to if it had, say, 20 measurements, even if those 2 measurements were very precise. Here is where the [prior probability](https://en.wikipedia.org/wiki/Prior_probability) comes in. The prior probability distribution makes this null hypothesis significance test possible. 
 
