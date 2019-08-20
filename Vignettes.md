@@ -11,12 +11,12 @@ There are two spectra files in Thermo .raw format: `09-04-18_EcoliSpikeInSingleS
 
 We will provide FlashLFQ with a list of peptides identified in the samples. FlashLFQ will quantify those peptides, then  quantify the proteins associated with those peptides. The peptides were identified with [MetaMorpheus](https://github.com/smith-chem-wisc/MetaMorpheus).
 
-In the FlashLFQ folder, start GUI.exe. You should see a screen like this:
+In the FlashLFQ folder, start `GUI.exe`. You should see a screen like this:
 <p align="center">
   <img width="600" src="https://user-images.githubusercontent.com/24705713/63293913-b5a2ca00-c28e-11e9-93e1-e389b830c422.png">
 </p>
 
-On the left hand side, navigate to "Identifications". Find the `AllPSMs.psmtsv` file in the `FlashLFQVignette\MetaMorpheus Search Results\Task1-SearchTask` folder. You can either drag-and-drop this file into the FlashLFQ program or click the "Add identifications" button to browse to it. Once you've added the identification file, your screen should now look like this:
+On the left hand side, navigate to "Identifications". Find the `AllPSMs.psmtsv` file in the `FlashLFQVignette\MetaMorpheus Search Results\Task1-SearchTask` folder. You can either drag-and-drop this file into the FlashLFQ program or click the "Add Identifications" button to browse to it. Once you've added the identification file, your screen should now look like this:
 <p align="center">
   <img width="600" src="https://user-images.githubusercontent.com/24705713/63293831-960ba180-c28e-11e9-9e1d-886d71f30f3f.png">
 </p>
@@ -65,17 +65,17 @@ The output folder contains a list of FlashLFQ's settings in a file called `Flash
 
 There are many ways to analyze FlashLFQ's quantitative output. A few examples are provided here. Plots were generated using OriginLab.
 
-Fold-change boxplots (only proteins with >1 fold-change measurement were plotted):
+**Volcano plot**:
+<p align="center">
+  <img width="500" src="https://user-images.githubusercontent.com/24705713/63281873-44095280-c273-11e9-8ec9-cc14daf8ce50.PNG">
+</p>
+
+**Fold-change boxplots** (only proteins with >1 fold-change measurement were plotted):
 <p align="center">
   <img width="500" src="https://user-images.githubusercontent.com/24705713/63281860-3d7adb00-c273-11e9-80af-9b6ac82219f8.PNG">
 </p>
 
-Sensitivity vs. Specificity curve (only proteins with >1 fold-change measurement were plotted):
+**Sensitivity vs. Specificity curve** (only proteins with >1 fold-change measurement were plotted):
 <p align="center">
   <img width="500" src="https://user-images.githubusercontent.com/24705713/63281868-410e6200-c273-11e9-8abe-41a834f556a5.PNG">
-</p>
-
-Volcano plot:
-<p align="center">
-  <img width="500" src="https://user-images.githubusercontent.com/24705713/63281873-44095280-c273-11e9-8ec9-cc14daf8ce50.PNG">
 </p>
