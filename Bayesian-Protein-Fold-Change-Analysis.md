@@ -47,6 +47,14 @@ In summary, we combine our data (peptide fold-change measurements) with our prio
 
 The posterior distribution can be plotted, along with the data, the prior, and the null hypothesis cutoff. The posterior distribution can look somewhat noisy because we have only sampled with 3000 iterations of the MCMC algorithm. Increasing the number of MCMC iterations increases the precision of the estimates of the fold-change, the PEP, and the false discovery rate, but for the most part 3000 iterations per protein is sufficient to get a good estimate of these values.
 
-![](https://user-images.githubusercontent.com/24705713/63448081-d724c280-c402-11e9-958f-a9ecb8e0d8bb.png)
-![](https://user-images.githubusercontent.com/24705713/63448091-dd1aa380-c402-11e9-95a9-982948e2331b.png)
-![](https://user-images.githubusercontent.com/24705713/63448098-e277ee00-c402-11e9-83f8-3c20a2687e55.png)
+<p align="center">
+  <img width="500" src="https://user-images.githubusercontent.com/24705713/63448081-d724c280-c402-11e9-958f-a9ecb8e0d8bb.png">
+</p>
+
+<p align="center">
+  <img width="500" src="https://user-images.githubusercontent.com/24705713/63448091-dd1aa380-c402-11e9-95a9-982948e2331b.png">
+</p>
+
+<p align="center">
+  <img width="500" src="https://user-images.githubusercontent.com/24705713/63448098-e277ee00-c402-11e9-83f8-3c20a2687e55.png">
+</p>
