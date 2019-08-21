@@ -12,11 +12,15 @@ We will do this in a few steps:
 2. Estimate the fold-change of each protein between conditions (inter-group)
 3. Perform a Bayesian null hypothesis significance test, where the "noise" determined in step 1 is the null hypothesis
 
-## Estimating the intra-group noise level via empirical null
+## General: Estimating the fold-change of a protein via Bayesian statistics
 
-## Estimating the fold-change of a protein between conditions
 
-## Performing a Bayesian null hypothesis significance test
+
+## Step 1: Estimate intra-group protein change ("noise")
+
+## Step 2: Estimate inter-group protein change
+
+## Step 3: Perform Bayesian null hypothesis significance testing
 There are several methods to perform a null hypothesis significance test. Frequentist methods (i.e., a t-test) are common, but we choose a Bayesian approach here mainly for three reasons.
 1. **It is easier to interpret the result.** The result of a Bayesian hypothesis test is the probability that a protein's fold-change falls below the specified noise level. This is the posterior error probability (PEP). In other words, if a protein's PEP is 0.3, there is a 30% chance that the protein's fold-change is noise. If a t-test is performed, the resulting p-value tells you the probability of getting the data given that the null hypothesis is true. This is fairly difficult to interpret; if you perform 1000 tests, 10 of those tests will provide p-values less than 0.01 simply by random chance (0.01 * 1000 = 10). You would need to perform a multiple testing correction (e.g., by estimating the [false discovery rate](https://en.wikipedia.org/wiki/False_discovery_rate)) to account for this. 
 2. **The null hypothesis makes more sense.** The null hypothesis of the t-test is that the fold-change of the protein is exactly zero. This is _a priori_ not true, because even if the change is very small (e.g., 0.00001) it is not exactly equal to zero. Thus we must introduce a fold-change cutoff to filter out high-precision but small fold-changes. This fold-change cutoff, however, has no basis in frequentist statistics. It would be better if we could specify our own interval null hypothesis (e.g., <0.1 and >-0.1), but this is not possible with a t-test. It is, however, possible in Bayesian statistics.
