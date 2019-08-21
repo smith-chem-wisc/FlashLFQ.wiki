@@ -1,8 +1,8 @@
 The Bayesian protein fold-change analysis is a new feature of FlashLFQ, starting in version 1.0.0. It is inspired by [Triqler](https://www.mcponline.org/content/18/3/561.abstract), though we take a slightly differing view through a more theoretical lens rather than empirical.
 
-The [vignette](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Vignettes) is a good introduction to understanding what the Bayesian quantification's purpose is.
+You may wish to complete the [vignette](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Vignettes) and take a look at the Bayesian quantification results as you read this Wiki article.
 
-It is designed to answer two questions for each protein:
+This algorithm is designed to answer two questions for each protein:
 
 1. How much is the protein changing from condition A to condition B?
 2. What is the probability that the protein's change is noise (caused by biological/sample prep/instrument/etc. variance)?
@@ -14,9 +14,10 @@ We will do this in a few steps:
 
 ## General: Estimating the fold-change of a protein via Bayesian statistics
 
-
-
 ## Step 1: Estimate intra-group protein change ("noise")
+Now that we can estimate a protein's fold-change between any set of samples, let's put it to work. We first want to try to estimate what is considered to be a non-important change for a protein. For example, if a protein is changing by 0.0001 log2 units, we may not really care; this is very close to no change. However, we would like some algorithmic or quantitative way to figure out what we should care about. We will use an [emperical null](https://pubs.acs.org/doi/abs/10.1021/acs.jproteome.5b00200) strategy. The basic premise is that if we analyze several samples that are supposed to be from the same condition, any difference in these samples could be considered noise (aggregated and originating from various sources, such as biological variance, sample preparation, shot noise, etc.). For example, if we wanted to know how a particular drug affected _E. coli_, we might have 3 samples of no treatment and 3 samples treated with the drug. Variance within the "no treatment" or within the "treatment" samples would be considered noise.
+
+Specifically, FlashLFQ first estimates the fold-change of each protein between samples within a condition (sample 1 to sample 2, sample 2 to sample 3, etc.). This is performed for both the control and treatment conditions with 500 MCMC iterations per protein (this is to keep computation time down). All the protein fold-changes between each sample pair are aggregated into a single list. The standard deviation of this distribution is estimated by taking the interquartile range divided by 1.34896. The emperical null hypothesis is 3 times this estimated standard deviation. This is broadly a heuristic; future versions of FlashLFQ may alter this specific calculation, but the principle will likely largely stay the same.
 
 ## Step 2: Estimate inter-group protein change
 
