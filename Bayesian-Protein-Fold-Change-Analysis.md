@@ -13,9 +13,30 @@ We will do this in a few steps:
 3. Perform a Bayesian null hypothesis significance test, where the "noise" determined in step 1 is the null hypothesis
 
 ## General: Estimating the fold-change of a protein via Bayesian statistics
-[John Kruschke's Bayesian estimation method](https://psycnet.apa.org/record/2012-18082-001)
+We will begin with the assumption that we are analyzing [bottom-up proteomics](https://pubs.acs.org/doi/full/10.1021/cr3003533) data, though the methods described here are extensible to many other types of data. 
 
-First, we generate a list of fold-change measurements for the list of peptides that constitute a protein. This gives us a list of peptide-level fold-change measurements. These are usually fairly noisy. We will then fit a series of Student's t-distributions that to the data using Kruschke's method. Each parameter of the t-distribution (the mean [mu], standard deviation [sigma], and degrees of freedom [nu]) is estimated from the data. This is done by Markov Chain Monte Carlo sampling. By default, FlashLFQ performs 3000 iterations of the t-distribution fitting; in other words, 3000 different t-distributions are fit to the data. The algorithm generates t-distributions and measures each distribution's likelihood given the data, and automatically adapts to more likely distributions. The thousands of distributions thus should look fairly similar if the data is precise, and look dissimilar if the data is imprecise. 
+FlashLFQ takes in a list of peptide identifications and quantifies them via MS1 peakfinding. The peptides are digestion products of proteins that were in the sample. We would like to know the quantity of the protein in each sample. We will assume that we are performing a relative quantification; calculating the absolute quantity of a protein in a sample is outside the scope of this article, though it could be done with this method given peptide standards. In other words, we would like to quantify a protein in a sample _relative to another sample_; we would like to quantify a change in abundance.
+
+Once FlashLFQ has performed the peptide-level quantification, we can use Bayesian statistics to estimate how much a protein is changing between any two sets of samples. We could also do multi-set analysis (similar to ANOVA) but we will leave that for another day.
+
+First, we generate a list of fold-change measurements for the list of peptides that constitute the protein. These are usually fairly noisy. An example from the vignette is provided in the following table.
+
+| Protein | Peptide | Log2 Peptide Intensity Sample1  | Log2 Peptide Intensity Sample2 | Log2 Change | 
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| A0A1M0SW71 | HELAQLLGFENYAFK  | 18.464 | 19.438 | 0.974 |
+| A0A1M0SW71  | LVAVVPSPSWGR  | 20.018 | 20.988 | 0.970 |
+| A0A1M0SW71  | QLEFGLFDFR  | N/A | 18.696 | N/A |
+| A0A1M0SW71  | TNPLLTPFELPPFSK  | 19.656 | 20.733 | 1.078 |
+
+We use fold-change rather than absolute intensity because each peptide ionizes with a different efficiency. Meaning, if we were to do a 2-sample comparison, we'd be comparing (18.5, 20.0, 19.7) vs (19.4, 20.1, 18.7, 20.7). The statistical significance of such a result would be poor. Alternatively, we could estimate the ionization efficiency of each peptide from the data. We have opted for this simpler approach for now, though.
+
+In the above example, the data points (the log changes) are fairly precise, clustered around 1.0. One value is missing, however. We could impute an intensity in place of the missing value. For now, we will continue on with the three data points we have.
+
+We would like to know, primarily, the mean of these values. Some kind of measurement of statistical significance or uncertainty would be useful, too. We could calculate the arithmetic mean and standard deviation of these 3 numbers and perform a t-test. We will instead use a method of Bayesian estimation [originally described by John Kruschke](https://psycnet.apa.org/record/2012-18082-001) for reasons described in step 3. This method is used by all of the following procedures in this Wiki article. We have made modifications where appropriate; these changes are annotated in the text, with a justification.
+
+At the heart of Bayesian statistics is [Bayes' Rule](https://en.wikipedia.org/wiki/Bayes'_theorem), which is a mathematical method to calculate a probability ("posterior probability"), given an initial belief ("prior probability") and some data.
+
+Kruschke's method generates several thousand Student's t-distributions and measures each distribution's likelihood given the data and the prior, using Bayes' Rule, and automatically adapts to more likely distributions. The thousands of distributions thus should look fairly similar if the data is precise, and look dissimilar if the data is imprecise.  The mean (mu), standard deviation (sigma), and "degrees of freedom" (nu) of the data are estimated from these distributions. 
 
 ## Step 1: Estimate intra-group protein change ("noise")
 Now that we can estimate a protein's fold-change between any set of samples, let's put it to work. We first want to try to estimate what is considered to be a non-important change for a protein. For example, if a protein is very confidently changing by 0.01 log2 units, we may not really care; this is very close to no change. We could impose some lower limit on the magnitude of the change that we care about (a "fold-change cutoff"). However, it would be best if we had some algorithmic or quantitative way to figure out what this cutoff should be. We will use an [emperical null](https://pubs.acs.org/doi/abs/10.1021/acs.jproteome.5b00200) strategy for this. The basic premise is that if we analyze several samples that are from the same condition, any difference in these samples should be considered noise (aggregated and originating from various sources, such as biological variance, sample preparation, shot noise, etc.). For example, if we wanted to know how a particular drug affected _E. coli_ proteins quantitatively, we might have 3 samples of no treatment and 3 samples treated with the drug. Variance within the "no treatment" or within the "treatment" samples would be considered noise, because these samples are nominally identical.
