@@ -41,18 +41,14 @@ _A priori_, given no data, we would be uncertain if a protein is significantly c
   <img width="350" src="https://user-images.githubusercontent.com/24705713/63456854-72269800-c415-11e9-9232-71aea546aef2.png">
 </p>
 
-The probability that the protein's fold-change is noise is simply the number of MCMC iterations in which the mean fell below the cutoff divided by the total number of MCMC iterations performed. So if 1000 out of the 3000 generated t-distributions' means fell below the fold-change cutoff, the PEP is ~0.333.
-
-**[TODO: Figure]**
+Once we have specified our priors, we then perform the same MCMC sampling method as described above. The parameter that is of most interest to us is the mean; we want to know if the mean of the measurements is greater than the noise, and with what probability. The probability that the protein's fold-change is noise is the number of MCMC iterations in which the mean fell below the cutoff divided by the total number of MCMC iterations performed. So if 1000 out of the 3000 generated t-distributions' means fell below the fold-change cutoff, the PEP is ~0.333.
 
 In summary, we combine our data (peptide fold-change measurements) with our prior defined above using [Bayes' rule](https://en.wikipedia.org/wiki/Bayes%27_theorem), which results in a posterior probability distribution. We sample this distribution with a Markov Chain Monte Carlo algorithm. More MCMC samples results in a more precise estimate of the posterior probability distribution, at the cost of increased computation time. 
 
-**[TODO: Figure]**
+### Examples
+The posterior distribution can be plotted, along with the data, the prior, and the null hypothesis cutoff, for visual inspection. The posterior distribution can look somewhat noisy with relatively few iterations of the MCMC algorithm and a broad posterior distribution. Increasing the number of MCMC iterations increases the precision of the estimates of the fold-change, the PEP, and the false discovery rate, but 3000 iterations per protein is generally sufficient to get a good estimate of these values.
 
-The posterior distribution can be plotted, along with the data, the prior, and the null hypothesis cutoff. The posterior distribution can look somewhat noisy because we have only sampled with 3000 iterations of the MCMC algorithm. Increasing the number of MCMC iterations increases the precision of the estimates of the fold-change, the PEP, and the false discovery rate, but 3000 iterations per protein is generally sufficient to get a good estimate of these values.
-
-## Examples
-The following are three plots of the posterior probability distribution (in blue) along with the peptide-level fold-changes (i.e., the data, in red) for the peptides assigned to the annotated protein. The data is from the vignette. 300000 MCMC iterations were performed so that the probability distributions appear more smooth. The probability distribution was binned in 0.01 fold-change increments.
+The following are three example plots of the posterior probability distribution (in blue) along with the peptide-level fold-changes (i.e., the data, in red) for the peptides assigned to the annotated protein. The data is from the vignette. 300000 MCMC iterations were performed so that the probability distributions appear more smooth. The probability distribution was binned in 0.01 fold-change increments.
 
 <p align="center">
   <img width="350" src="https://user-images.githubusercontent.com/24705713/63448081-d724c280-c402-11e9-958f-a9ecb8e0d8bb.png">
