@@ -43,7 +43,7 @@ To use Bayes' Rule, we need to define the prior probability of a particular fold
 Now that we have our datapoints and we have defined the prior, we need to estimate the posterior probability distribution. This is mathematically challenging. Instead of calculating an integral, we will sample from the posterior probability distribution using a Markov Chain Monte Carlo (MCMC) algorithm. Each iteration of the MCMC algorithm will generate one Student's t-distribution that is hypothesized to represent the data. We will calculate the likelihood that the distribution represents the data, and adapt towards more likely distributions. 
 
 <p align="center">
-  <img width="600" src="https://user-images.githubusercontent.com/24705713/63622315-fc106580-c5bb-11e9-813d-5b73b1a46727.jpg">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63622397-442f8800-c5bc-11e9-8bff-4be818df1b84.jpg">
 </p>
 
 We can perform as many iterations of the MCMC algorithm as we like; by default, FlashLFQ will perform 1000 initial iterations and disregard these (a "burn-in" phase), followed by 3000 iterations, which are kept. These distributions should look fairly similar if the data is precise with a high number of data points, and look dissimilar if the data is imprecise or with few data points.
