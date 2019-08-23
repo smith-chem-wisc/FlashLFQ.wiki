@@ -45,13 +45,13 @@ Kruschke's method generates several thousand Student's t-distributions and measu
 The algorithm automatically adapts to more likely distributions. 
 
 <p align="center">
-  <img width="350" src="https://user-images.githubusercontent.com/24705713/63618609-16454600-c5b2-11e9-9aef-09fb7c443203.jpg">
+  <img width="600" src="https://user-images.githubusercontent.com/24705713/63618609-16454600-c5b2-11e9-9aef-09fb7c443203.jpg">
 </p>
 
 The thousands of distributions thus should look fairly similar if the data is precise, and look dissimilar if the data is imprecise.  The mean (mu), standard deviation (sigma), and "degrees of freedom" (nu) of the data are estimated from these distributions. 
 
 <p align="center">
-  <img width="350" src="https://user-images.githubusercontent.com/24705713/63614483-cf068780-c5a8-11e9-8743-d979f93b8631.jpg">
+  <img width="450" src="https://user-images.githubusercontent.com/24705713/63614483-cf068780-c5a8-11e9-8743-d979f93b8631.jpg">
 </p>
 
 ## Step 1: Estimate intra-group protein change ("noise")
@@ -75,7 +75,7 @@ There are several ways to perform a hypothesis test with Bayesian statistics. We
 _A priori_, given no data, we would be uncertain if a protein is significantly changing or not, because there is no data to classify the protein as signal or noise. This view should be reflected by the prior probability distribution, because it is the probability distribution before any data (evidence) is taken into account. Mathematically we translate this to a 50% probability of the null hypothesis being true, and a 50% probability of the alternative hypothesis being true, with the two being mutually exclusive. Thus, we will want to use a prior probability distribution for the mean in which 50% of our probability is contained within the interval null hypothesis, and 50% is outside of it. We will use a Student's t-distribution centered at a fold-change of zero, a standard deviation equal to the fold-change cutoff, and a nu (degrees of freedom) equal to 1.0 as the prior probability distribution for the mean. We chose a heavy-tailed Student's t-distribution instead of Kruschke's normal distribution because the it reflects the belief that it is perfectly reasonable to have a large fold-change, given sufficient evidence. The normal distribution would not perform well if the protein changed by a large amount. This is why nu is set to 1.0 - it results in heavy tails. The sigma (standard deviation) of the t-distribution is set equal to the fold-change cutoff because this makes the cumulative probability contained within the interval null hypothesis equal to 50%.
 
 <p align="center">
-  <img width="350" src="https://user-images.githubusercontent.com/24705713/63456854-72269800-c415-11e9-9232-71aea546aef2.png">
+  <img width="450" src="https://user-images.githubusercontent.com/24705713/63456854-72269800-c415-11e9-9232-71aea546aef2.png">
 </p>
 
 Once we have specified our priors, we then perform the same MCMC sampling method as described above. The parameter that is of most interest to us is the mean; we want to know if the mean of the measurements is greater than the noise, and with what probability. The probability that the protein's fold-change is noise is the number of MCMC iterations in which the mean fell below the cutoff divided by the total number of MCMC iterations performed. So if 1000 out of the 3000 generated t-distributions' means fell below the fold-change cutoff, the PEP is ~0.333.
