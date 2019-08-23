@@ -56,11 +56,12 @@ The following plot shows 20 representative distributions fit to the three datapo
 
 Once the MCMC algorithm has finished generating the t-distributions, we can estimate the mean, standard deviation, and nu from them. If 3000 t-distributions have been generated, then we have 3000 estimates of the mean, 3000 estimates of the standard deviation, and 3000 estimates of nu. Plotting this data with a histogram clearly shows the posterior probability distribution for each parameter.
 
-**TODO: mean**
-**TODO: stddev**
-**TODO: nu**
+The following plots show posterior distributions for the 3 datapoints described above, with 300000 MCMC iterations performed.
+<p align="center">
+  <img width="450" src="https://user-images.githubusercontent.com/24705713/63624970-cbccc500-c5c3-11e9-8ded-bd94a0c18762.jpg">
+</p>
 
-We can also get a point estimate out of the distribution by simply averaging the 3000 values, or taking the median. FlashLFQ uses the median of the values as the point estimate.
+We can also get a point estimate out of the distribution by simply averaging the values, or taking the median. FlashLFQ uses the median of the values as the point estimate.
 
 ## Step 1: Estimate intra-group protein change ("noise")
 Now that we can estimate a protein's fold-change between any set of samples, let's put it to work. We first want to try to estimate what is considered to be a non-important change for a protein. For example, if a protein is very confidently changing by 0.01 log2 units, we may not really care; this is very close to no change. We could impose some lower limit on the magnitude of the change that we care about (a "fold-change cutoff"). However, it would be best if we had some algorithmic or quantitative way to figure out what this cutoff should be. We will use an [emperical null](https://pubs.acs.org/doi/abs/10.1021/acs.jproteome.5b00200) strategy for this. The basic premise is that if we analyze several samples that are from the same condition, any difference in these samples should be considered noise (aggregated and originating from various sources, such as biological variance, sample preparation, shot noise, etc.). For example, if we wanted to know how a particular drug affected _E. coli_ proteins quantitatively, we might have 3 samples of no treatment and 3 samples treated with the drug. Variance within the "no treatment" or within the "treatment" samples would be considered noise, because these samples are nominally identical.
