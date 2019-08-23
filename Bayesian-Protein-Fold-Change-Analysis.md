@@ -28,15 +28,31 @@ First, we generate a list of fold-change measurements for the list of peptides t
 | A0A1M0SW71  | QLEFGLFDFR  | N/A | 18.696 | N/A |
 | A0A1M0SW71  | TNPLLTPFELPPFSK  | 19.656 | 20.733 | 1.078 |
 
-We use fold-change rather than absolute intensity because each peptide ionizes with a different efficiency. Meaning, if we were to do a 2-sample comparison, we'd be comparing `(18.5, 20.0, 19.7)` vs `(19.4, 20.1, 18.7, 20.7)`. The statistical significance of such a result would be poor. Alternatively, we could estimate the ionization efficiency of each peptide from the data. We have opted for this simpler approach for now, though.
+We use fold-change rather than absolute intensity because each peptide ionizes with a different efficiency. Meaning, if we were to do a 2-sample comparison, we'd be comparing `(18.5, 20.0, 19.7)` vs `(19.4, 20.1, 18.7, 20.7)`. The statistical significance of such a comparison would be poor. Alternatively, we could estimate the ionization efficiency of each peptide from the data. We have opted for this simpler approach for now, though.
 
 In the above example, the data points (the log changes) are fairly precise, clustered around 1.0. One value is missing, however. We could impute an intensity in place of the missing value. For now, we will continue on with the three data points we have.
 
 We would like to know, primarily, the mean of these values. Some kind of measurement of statistical significance or uncertainty would be useful, too. We could calculate the arithmetic mean and standard deviation of these 3 numbers and perform a t-test. We will instead use a method of Bayesian estimation [originally described by John Kruschke](https://psycnet.apa.org/record/2012-18082-001) for reasons described in step 3. Kruschke's method is used by all of the following procedures in this Wiki article. We have made modifications to his method where appropriate; these changes are annotated in the text, with a justification.
 
-At the heart of Bayesian statistics is [Bayes' Rule](https://en.wikipedia.org/wiki/Bayes'_theorem), which is a mathematical method to calculate a probability ("posterior probability"), given an initial belief ("prior probability") and some data.
+At the heart of Bayesian statistics is [Bayes' Rule](https://en.wikipedia.org/wiki/Bayes'_theorem). We will use Bayes' Rule to calculate a probability ("posterior probability") of a fold-change given an initial belief ("prior probability") and some data. To accomplish this, we will fit Student's t-distribution to the peptide-level fold-changes, and use the mean of the distribution as an estimate of the fold-change. This is not too different from simply taking the average of the peptide-level measurements and using that value as the protein's fold-change, except that it is more robust to outliers. It also provides a distribution of estimates instead of a single point estimate, as well as a means to perform a null hypothesis significance test; these properties of Bayesian statistics are explored further in step 3. 
 
-Kruschke's method generates several thousand Student's t-distributions and measures each distribution's likelihood given the data and the prior, using Bayes' Rule, and automatically adapts to more likely distributions. The thousands of distributions thus should look fairly similar if the data is precise, and look dissimilar if the data is imprecise.  The mean (mu), standard deviation (sigma), and "degrees of freedom" (nu) of the data are estimated from these distributions. 
+Student's t-distribution has the parameters mu (mean), sigma (standard deviation), and nu ("degrees of freedom", or degree of normality). FlashLFQ estimates all three of these parameters from the data, but for the most part we are primarily concerned with the mean.
+
+To use Bayes' Rule, we need to define the prior probability of a particular fold-change before any data is examined. Because in principle the fold-change could take practically any range of values from zero to infinity, we should use a very uncertain prior. We will represent the prior probability distribution for the estimate of the mean as a Student's t-distribution. The standard deviation of this distribution should be very high, because we want to consider a wide range of possibilities for the fold-change. We will center this distribution at the arithmetic mean of the data points, which in this case is (0.974 + 0.970 + 1.078) / 3 = 1.007. The nu ("degrees of freedom") parameter we will specify as 1.0, to make the tails heavy; again, because we are fairly uncertain what the actual fold-change is.
+
+Kruschke's method generates several thousand Student's t-distributions and measures each distribution's likelihood given the data and the prior, using Bayes' Rule.
+
+The algorithm automatically adapts to more likely distributions. 
+
+<p align="center">
+  <img width="350" src="https://user-images.githubusercontent.com/24705713/63618609-16454600-c5b2-11e9-9aef-09fb7c443203.jpg">
+</p>
+
+The thousands of distributions thus should look fairly similar if the data is precise, and look dissimilar if the data is imprecise.  The mean (mu), standard deviation (sigma), and "degrees of freedom" (nu) of the data are estimated from these distributions. 
+
+<p align="center">
+  <img width="350" src="https://user-images.githubusercontent.com/24705713/63614483-cf068780-c5a8-11e9-8743-d979f93b8631.jpg">
+</p>
 
 ## Step 1: Estimate intra-group protein change ("noise")
 Now that we can estimate a protein's fold-change between any set of samples, let's put it to work. We first want to try to estimate what is considered to be a non-important change for a protein. For example, if a protein is very confidently changing by 0.01 log2 units, we may not really care; this is very close to no change. We could impose some lower limit on the magnitude of the change that we care about (a "fold-change cutoff"). However, it would be best if we had some algorithmic or quantitative way to figure out what this cutoff should be. We will use an [emperical null](https://pubs.acs.org/doi/abs/10.1021/acs.jproteome.5b00200) strategy for this. The basic premise is that if we analyze several samples that are from the same condition, any difference in these samples should be considered noise (aggregated and originating from various sources, such as biological variance, sample preparation, shot noise, etc.). For example, if we wanted to know how a particular drug affected _E. coli_ proteins quantitatively, we might have 3 samples of no treatment and 3 samples treated with the drug. Variance within the "no treatment" or within the "treatment" samples would be considered noise, because these samples are nominally identical.
