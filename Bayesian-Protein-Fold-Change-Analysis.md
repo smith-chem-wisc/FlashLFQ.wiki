@@ -68,7 +68,7 @@ We can also get a point estimate out of the distribution by simply averaging the
 ## Step 1: Estimate protein change between two conditions
 We estimate the fold-change of each protein between the samples of the two conditions (i.e., samples of condition A vs. samples of condition B) using the technique described above. Specifically, we fit a series of t-distributions to the peptide-level fold-changes for each protein. The prior probability distributions for the mean, standard deviation, and nu parameters are weak/diffuse. After the series of t-distributions have been fit to a protein's peptide-level fold-change data, we estimate the protein's (log2-transformed) fold-change by aggregating all of the means of the t-distributions and taking the median value.
 
-## Step 2: Estimate noise.
+## Step 2: Estimate noise
 Each protein has a point estimate of the mean, standard deviation, and nu. FlashLFQ estimates the noise from the standard deviation of the typical protein. We could take the median protein's standard deviation, but the distribution of standard deviations tends to be skewed, making the median too conservative for an estimate of the noise. Instead, we estimate the mode (most common value) of the distribution. The median value within the smallest interval that represents 10% of the standard deviations is used as an estimate of the mode. This number is used as the fold-change cutoff (the null hypothesis in the next step).
 
 The following is a distribution of protein standard deviations in the vignette. The green dashed line shows FlashLFQ's estimate of the mode. You can either specify your own fold-change cutoff in FlashLFQ, or the software can use the estimate of the mode standard deviation as the null hypothesis.
