@@ -60,7 +60,7 @@ Once the MCMC algorithm has finished generating the t-distributions, we can esti
 
 The following plots show posterior distributions for the 3 datapoints described above, with 300000 MCMC iterations performed.
 <p align="center">
-  <img width="800" src="https://user-images.githubusercontent.com/24705713/63624970-cbccc500-c5c3-11e9-8ded-bd94a0c18762.jpg">
+  <img width="800" src="https://user-images.githubusercontent.com/24705713/63723559-58bd8b80-c81b-11e9-87ef-49dd77614efd.jpg">
 </p>
 
 We can also get a point estimate out of the distribution by simply averaging the values, or taking the median. FlashLFQ uses the median of the values as the point estimate.
