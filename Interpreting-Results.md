@@ -15,7 +15,7 @@ The following is an explanation of each header (i.e., column) in the Bayesian pr
 
 **Protein Log2 Fold-Change** – the protein’s log2-transformed fold-change. A log2 fold-change of 1.0 means the protein is doubling in abundance; 2.0 means it’s quadrupling, -1.0 means it’s halving.
 
-**Standard Deviation of Peptide Log2 Fold-Changes**
+**Standard Deviation of Peptide Log2 Fold-Changes** - the standard deviation of the peptide fold-change measurements that the protein fold-change is based on.
 
 **Protein Intensity for Treatment Condition** – a measurement of the intensity of the protein in the treatment condition, based on the peptides observed.
 
