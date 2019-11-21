@@ -19,7 +19,7 @@ The following is an explanation of each header (i.e., column) in the Bayesian pr
 
 **Protein Intensity for Treatment Condition** – a measurement of the intensity of the protein in the treatment condition, based on the peptides observed.
 
-**Number of Peptides** – number of peptides observed that were from this protein. Typically, longer and more abundant proteins have more peptides observed.
+**Number of Peptides** – number of peptides observed that were from this protein, across all data files. Typically, longer and more abundant proteins have more peptides observed.
 
 **Number of Fold-Change Measurements** – the protein’s fold-change is estimated from the peptide abundance measurements that were observed in the control and treatment conditions. This column shows how many comparisons could be made from the data. Sometimes data is missing, especially if the protein is completely missing from one of the conditions.
 
