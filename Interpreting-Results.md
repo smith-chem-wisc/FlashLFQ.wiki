@@ -11,7 +11,7 @@ The following is an explanation of each header (i.e., column) in the Bayesian pr
 
 **Treatment Condition** – the "tumor" condition in the example above.
 
-**Log2 Fold-Change Cutoff** – this is what is considered to be “noise” in terms of a protein’s quantitative change. It can either be specified by the user or estimated from the standard deviation in peptide fold-change measurements between conditions. For now, all proteins have the same noise-level cutoff.
+**Log2 Fold-Change Cutoff** – this is what is considered to be “noise” in terms of a protein’s quantitative change. It can either be specified by the user, or FlashLFQ can estimate a cutoff for you from the standard deviation in peptide fold-change measurements between conditions. For now, all proteins have the same noise-level cutoff.
 
 **Protein Log2 Fold-Change** – the protein’s log2-transformed fold-change. A log2 fold-change of 1.0 means the protein is doubling in abundance between conditions; 2.0 means it’s quadrupling, -1.0 means it’s halving.
 
