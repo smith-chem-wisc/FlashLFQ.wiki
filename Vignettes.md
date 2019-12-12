@@ -79,3 +79,7 @@ There are many ways to analyze FlashLFQ's quantitative output. A few examples ar
 <p align="center">
   <img width="500" src="https://user-images.githubusercontent.com/24705713/63362607-bba0b580-c337-11e9-9175-e0a4c968c5d6.PNG">
 </p>
+
+## Further reading
+Learn [how FlashLFQ's Bayesian protein quantification works](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Bayesian-Protein-Fold-Change-Analysis)
+Learn [what each column in the Bayesian fold-change analysis file means](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Interpreting-Results)
