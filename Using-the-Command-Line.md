@@ -4,7 +4,7 @@ Use the --help argument to get a list of arguments. For example, on Windows:
 
 At minimum, the `--idt` (the identification file) and `--rep` (the spectra file repository) arguments must be specified.
 
-If you want to normalize results or use the statistical analysis using the command-line, you must create an experimental design TSV file and place it in the directory with your spectra files (see [Experimental Design](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Experimental-Design) wiki page).
+If you want to normalize results or perform Bayesian statistical analysis using the command-line, you must create an experimental design TSV file and place it in the directory with your spectra files (see [Experimental Design](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Experimental-Design) wiki page).
 
 ## Windows
 To use the FlashLFQ standalone command-line version, run the "CMD.exe" program with command-line arguments. 
