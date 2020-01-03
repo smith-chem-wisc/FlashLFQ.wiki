@@ -11,7 +11,7 @@ The following is an example for pulling FlashLFQ v1.0.3 from Docker Hub:
 
 `docker pull smithchemwisc/flashlfq:1.0.3`
 
-To run this image, run :
+To run this image, run:
 
 `docker run [Docker arguments] smithchemwisc/flashlfq:1.0.3 [FlashLFQ arguments]`
 
