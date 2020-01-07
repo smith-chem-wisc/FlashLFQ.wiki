@@ -8,7 +8,7 @@ The way this works in FlashLFQ is:
 4. The median peptide fold-change is found
 5. Every peptide's intensity in sample B is multiplied by 1/(median change)
 
-This means that if the median peptide's abundance in Sample B is 110% of that in Sample A, then every peptide in Sample B is multiplied by ~0.91%.
+This means that if the median peptide's abundance in Sample B is 110% of that in Sample A, then every peptide in Sample B is multiplied by ~0.91.
 
 The assumption of this type of normalization is that the median protein/peptide does not change in abundance. In other words, most proteins/peptides are assumed to not be changing, and only a minority of proteins are changing in abundance between the samples (possibly as a result of some treatment). This assumption is roughly true in most samples, but it does not hold in some types of experiments, and it may not be appropriate for your particular experiment. 
 
