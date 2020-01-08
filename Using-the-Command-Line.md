@@ -10,9 +10,11 @@ For boolean (true/false) parameters, an absent flag means "false" and a present 
 
 For example:
 `CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5 --chg`
+
 The "chg" parameter will be set to "true".
 
 `CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5`
+
 The "chg" parameter (and other boolean parameters) will be set to "false". "false" is the default state for all of FlashLFQ's Boolean parameters.
 
 ## Windows
