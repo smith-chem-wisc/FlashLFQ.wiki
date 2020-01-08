@@ -8,16 +8,15 @@ If you want to normalize results or perform Bayesian statistical analysis using 
 
 For boolean (true/false) parameters, an absent flag means "false" and a present flag means "true".
 
-For example:
+For example, the `chg` parameter will be set to `true` here:
 
 `CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5 --chg`
 
-The "chg" parameter will be set to "true".
-
+The `chg` parameter will be set to `false` here:
 
 `CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5`
 
-The "chg" parameter (and other boolean parameters) will be set to "false". "false" is the default state for all of FlashLFQ's Boolean parameters.
+`false` is the default state for all of FlashLFQ's Boolean parameters.
 
 ## Windows
 To use the FlashLFQ standalone command-line version, run the "CMD.exe" program with command-line arguments. 
