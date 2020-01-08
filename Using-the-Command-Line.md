@@ -13,11 +13,11 @@ Preferably, when specifying a filepath, use the absolute file path inside of quo
 
 **Example:**
 
-`CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5 --chg false`
+`CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5 --chg`
 
 ## Linux
 FlashLFQ is best run in Linux via .NET Core. You can also use Mono, though historically there have been RAM issues. You can run the .NET Core version of FlashLFQ with the "dotnet CMD.dll" command. You will likely not be able to open Thermo .raw files in Linux; you should [convert](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Converting-spectral-data-files-with-MSConvert) them to .mzML before quantifying with FlashLFQ.
 
 **Example:**
 
-`dotnet CMD.dll --idt "\home\myfolder\msms.txt" --rep "\home\myfolder" --ppm 5 --chg false`
+`dotnet CMD.dll --idt "\home\myfolder\msms.txt" --rep "\home\myfolder" --ppm 5 --chg`
