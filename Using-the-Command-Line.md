@@ -9,9 +9,11 @@ If you want to normalize results or perform Bayesian statistical analysis using 
 For boolean (true/false) parameters, an absent flag means "false" and a present flag means "true".
 
 For example:
+
 `CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5 --chg`
 
 The "chg" parameter will be set to "true".
+
 
 `CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5`
 
