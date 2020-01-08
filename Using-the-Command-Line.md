@@ -6,6 +6,15 @@ At minimum, the `--idt` (the identification file) and `--rep` (the spectra file 
 
 If you want to normalize results or perform Bayesian statistical analysis using the command-line, you must create an experimental design TSV file and place it in the directory with your spectra files (see [Experimental Design](https://github.com/smith-chem-wisc/FlashLFQ/wiki/Experimental-Design) wiki page).
 
+For boolean (true/false) parameters, an absent flag means "false" and a present flag means "true".
+
+For example:
+`CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5 --chg`
+The "chg" parameter will be set to "true".
+
+`CMD.exe --idt "C:\MyFolder\msms.txt" --rep "C:\MyFolder" --ppm 5`
+The "chg" parameter (and other boolean parameters) will be set to "false". "false" is the default state for all of FlashLFQ's Boolean parameters.
+
 ## Windows
 To use the FlashLFQ standalone command-line version, run the "CMD.exe" program with command-line arguments. 
 
