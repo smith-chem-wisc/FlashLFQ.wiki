@@ -5,8 +5,6 @@ Currently, FlashLFQ accepts the following file formats:
 * **PeptideShaker** .tabular
 * **Generic** tab-delimited .txt or .tsv
 
-For examples of these file formats, see: **TODO**
-
 If you are a search software developer and you would like us to natively support your identification format, please open an [issue](https://github.com/smith-chem-wisc/FlashLFQ/issues).
 
 If you are using one of the non-generic search engines defined above, you can simply use the files as-is. FlashLFQ is designed to automatically interpret the required information from them. There can be some oddities about some engines because of their output formats (especially what is considered to be a "shared peptide"); these are described below.
@@ -55,3 +53,5 @@ The following headers are required in the list of MS/MS identifications:
 * Precursor Charge - Charge of the ion selected for MS/MS resulting in the identification. Use the number only (e.g., "3" and not "+3")
 
 * Protein Accession - Protein accession(s) for the peptide. It is important to list all of the parent protein options if you want the "shared peptides" to be accurate.
+
+[Click here](https://github.com/smith-chem-wisc/FlashLFQ/files/4397717/AllPSMs.txt) to download an example of a Generic format PSM file.
