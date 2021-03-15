@@ -52,6 +52,6 @@ The following headers are required in the list of MS/MS identifications:
 
 * Precursor Charge - Charge of the ion selected for MS/MS resulting in the identification. Use the number only (e.g., "3" and not "+3")
 
-* Protein Accession - Protein accession(s) for the peptide. It is important to list all of the parent protein options if you want the "shared peptides" to be accurate.
+* Protein Accession - Protein accession(s) for the peptide. It is important to list all of the parent protein options if you want the "shared peptides" to be accurate. Use the semicolon (;) to delimit different proteins.
 
 [Click here](https://github.com/smith-chem-wisc/FlashLFQ/files/4397717/AllPSMs.txt) to download an example of a Generic format PSM file.
