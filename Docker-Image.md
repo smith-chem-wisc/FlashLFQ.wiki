@@ -3,7 +3,7 @@
 
 
 ### Availability on Docker Hub
-FlashLFQ is available as a [Docker image](https://hub.docker.com/r/smithchemwisc/flashlfq) on Docker Hub. The image is a Linux environment running the .NET Core version of FlashLFQ. Note that only .mzML spectra files are currently supported on .NET Core versions (i.e., Thermo .raw can't be used yet).
+FlashLFQ is available as a [Docker image](https://hub.docker.com/r/smithchemwisc/flashlfq) on Docker Hub.
 
 
 ### Example
