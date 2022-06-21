@@ -18,6 +18,11 @@ The `chg` parameter will be set to `false` here:
 
 `false` is the default state for all of FlashLFQ's Boolean parameters.
 
+## Processing Thermo .raw files
+If you would like to process Thermo .raw data files directly, you must agree to the Thermo license. This is accomplished by creating a text file with the name "LicenseAgreements.toml" with the text below. This file should be placed in the same directory as the executable program.
+
+HasAcceptedThermoLicence = true
+
 ## Windows
 To use the FlashLFQ standalone command-line version, run the "CMD.exe" program with command-line arguments. 
 
