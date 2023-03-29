@@ -37,4 +37,4 @@ FlashLFQ is best run in Linux via .NET Core. You can also use Mono, though histo
 
 **Example:**
 
-`dotnet CMD.dll --idt "\home\myfolder\msms.txt" --rep "\home\myfolder" --ppm 5 --chg`
+`dotnet CMD.dll --idt "/home/myfolder/msms.txt" --rep "/home/myfolder" --ppm 5 --chg`
