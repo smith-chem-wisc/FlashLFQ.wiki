@@ -13,7 +13,7 @@ Output where each row represents a peak trace identified by FlashLFQ. The same p
 - **MS2 Retention Time** – The retention time in seconds of the peptide's MS2 ID (PSM). Blank for PIP peak traces
 - **Precursor Charge** – The charge state of the precursor ion that was selected for MS2.
 - **Theoretical MZ** – The calculated mass-to-charge (m/z) ratio of the peptide precursor.
-- **Peak Intensity** – The intensity of the detected peak. Calculated by summing the intensities of the isotope peaks in the Apex scans
+- **Peak Intensity** – The intensity of the detected peak. Calculated by summing the intensities of the isotope peaks in the apex (highest intensity) scan.
 - **Peak RT Start** – The retention time at which the peak starts.
 - **Peak RT Apex** – The retention time at which the peak reaches its highest intensity.
 - **Peak RT End** – The retention time at which the peak ends.
