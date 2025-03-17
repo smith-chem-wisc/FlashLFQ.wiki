@@ -1,6 +1,6 @@
 # QuantifiedPeaks
 
-Contains a list of all peak traces identified by FlashLFQ. The same peptide may be listed as multiple peaks for the same file
+Output where each row represents a peak trace identified by FlashLFQ. The same peptide may be detected in multiple peaks in the same file
 
 **Column Descriptions**
 
@@ -10,7 +10,7 @@ Contains a list of all peak traces identified by FlashLFQ. The same peptide may 
 - **Protein Group** – List of protein accession numbers associated with the peptide.
 - **Organism** – The organism from which the protein originates.
 - **Peptide Monoisotopic Mass** – The calculated monoisotopic mass of the peptide.
-- **MS2 Retention Time** – The retention time in seconds of the peptide's MS2 ID (PSM)
+- **MS2 Retention Time** – The retention time in seconds of the peptide's MS2 ID (PSM). Blank for PIP peak traces
 - **Precursor Charge** – The charge state of the precursor ion that was selected for MS2.
 - **Theoretical MZ** – The calculated mass-to-charge (m/z) ratio of the peptide precursor.
 - **Peak Intensity** – The intensity of the detected peak. Calculated by summing the intensities of the isotope peaks in the Apex scans
@@ -21,8 +21,8 @@ Contains a list of all peak traces identified by FlashLFQ. The same peptide may 
 - **Peak Charge** – The highest intensity charge state of the detected peak.
 - **Num Charge States Observed** – The number of different charge states detected for the peptide.
 - **Peak Detection Type** – The method used to detect the peak (e.g., MSMS, MBR).
-- **PIP Q-Value** – The Q-Value for peaks identified using peptide-identity-propagation (PIP, synonymous with MBR)
-- **PIP PEP** – The posterior error probability (PEP) based Q-value for peaks that were identified using PIP 
+- **PIP Q-Value** – The Q-Value for peaks identified using peptide-identity-propagation (PIP, synonymous with MBR). Blank if the peptide detection type is MSMS
+- **PIP PEP** – The posterior error probability (PEP) based Q-value for peaks that were identified using PIP. Blank if the peptide detection type is MSMS
 - **PSMs Mapped** – The number of peptide-spectrum matches mapped to this peak
 - **Base Sequences Mapped** – The number of base sequences mapped to this peak
 - **Full Sequences Mapped** – The number of full sequences mapped to this peak
@@ -33,6 +33,33 @@ Contains a list of all peak traces identified by FlashLFQ. The same peptide may 
 
 
 # QuantifiedPeptides
+
+Output where each row represents a different peptide. Columns contains descriptions about the intensity of the peptide in each biological replicate/file
+
 **Column Descriptions**
 
-# QuantifiedProteins.tsv
+- **Sequence** – The full peptide sequence.
+- **Base Sequence** – The peptide sequence without modifications.
+- **Protein Groups** – List of protein accession numbers associated with the peptide.
+- **Gene Names** – Names of the genes associated with the proteins.
+- **Organism** – The organism from which the protein originates.
+- **Intensity_<Sample_Name>** – The measured intensity of the peptide in a specific sample. Each column corresponds to a different biorep.
+- **Detection Type_<Sample_Name>** – The method of detection used for the peptide in a specific sample (e.g., `MSMS`, 'MBR').
+
+Each `Intensity_<Sample_Name>` and `Detection Type_<Sample_Name>` column corresponds to a specific experiment or replicate, providing quantitative and qualitative data for peptide identification and analysis.
+
+A detection type of MSMSAmbiguousPeakFinding indicates that multiple peptides were mapped to the same peak trace and thus couldn't be quantified.
+
+
+# QuantifiedProteins
+
+Output file where each row represents the quantification results for a different protein
+
+**Column Descriptions**
+
+- **Protein Groups** – List of protein accession numbers associated with the protein.
+- **Gene Name** – The gene name associated with the protein.
+- **Organism** – The organism from which the protein originates.
+- **Intensity_<Sample_Name>** – The measured intensity of the protein in a specific sample. Each column corresponds to a different sample.
+
+Each `Intensity_<Sample_Name>` column corresponds to a specific biological replicate (biorep), providing quantitative data for protein analysis
