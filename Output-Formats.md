@@ -22,7 +22,7 @@ Output where each row represents a peak trace identified by FlashLFQ. The same p
 - **Num Charge States Observed** – The number of different charge states detected for the peptide.
 - **Peak Detection Type** – The method used to detect the peak (e.g., MSMS, MBR).
 - **PIP Q-Value** – The Q-Value for peaks identified using peptide-identity-propagation (PIP, synonymous with MBR). Blank if the peptide detection type is MSMS
-- **PIP PEP** – The posterior error probability (PEP) based Q-value for peaks that were identified using PIP. Blank if the peptide detection type is MSMS
+- **PIP PEP** – The posterior error probability (PEP) based Q-value for peaks that were identified using PIP. Ranges from 0-1, with lower scores indicating a higher quality PIP transfer. Blank if the peptide detection type is MSMS
 - **PSMs Mapped** – The number of peptide-spectrum matches mapped to this peak
 - **Base Sequences Mapped** – The number of base sequences mapped to this peak
 - **Full Sequences Mapped** – The number of full sequences mapped to this peak
