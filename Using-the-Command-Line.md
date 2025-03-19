@@ -60,14 +60,14 @@ FlashLFQ is best run in Linux via .NET Core. You can also use Mono, though histo
 - `--int` *(bool, default: false)*: Integrate peak areas (not recommended).
 - `--nis` *(int, default: 2)*: Number of isotopes required to be observed.
 - `--chg` *(bool, default: false)*: Use only precursor charge state.
-- `--thr` *(int, default: -1)*: Number of CPU threads to use.
+- `--thr` *(int, default: -1)*: Number of CPU threads to use. Default argument (-1) causes FlashLFQ to use one less than the maximum number of threads
 
 #### Match Between Runs (MBR) Settings
-- `--mbr` *(bool, default: true)*: Enable match between runs.
+- `--mbr` *(bool, default: true)*: Enable Match-Between-Runs (MBR) / Peptide-Identity-Propagation (PIP).
 - `--mrt` *(double, default: 1.5)*: Maximum MBR window in minutes.
 - `--rmc` *(bool, default: false)*: Require MS/MS ID in condition.
-- `--pipfdr` *(double, optional)*: FDR cutoff for PIP.
-- `--usepepq` *(bool, default: false)*: Use PEP Q Value to determine peptides to quantify.
+- `--pipfdr` *(double, optional)*: FDR cutoff for MBR/PIP.
+- `--usepepq` *(bool, default: false)*: Use PEP Q Value to determine peptides to quantify. Only relevant for MetaMorpheus results.
 
 #### Bayesian Protein Quantification Settings
 - `--bay` *(bool, default: false)*: Enable Bayesian protein fold-change analysis.
