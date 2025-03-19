@@ -42,7 +42,7 @@ FlashLFQ is best run in Linux via .NET Core. You can also use Mono, though histo
 `dotnet CMD.dll --idt "/home/myfolder/msms.txt" --rep "/home/myfolder" --ppm 5 --chg`
 
 
-**Command-Line Arguments**
+## Command-Line Arguments
 
 **Required Arguments**
 - `--idt` *(string)*: Path to the identification file.
