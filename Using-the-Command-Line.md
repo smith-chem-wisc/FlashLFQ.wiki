@@ -1,3 +1,5 @@
+A command line version of FlashLFQ can be obtained by downloading the "FlashLFQ.zip" asset from any FlashLFQ release
+
 Use the --help argument to get a list of arguments. For example, on Windows:
 
 `CMD.exe --help`
@@ -38,3 +40,47 @@ FlashLFQ is best run in Linux via .NET Core. You can also use Mono, though histo
 **Example:**
 
 `dotnet CMD.dll --idt "/home/myfolder/msms.txt" --rep "/home/myfolder" --ppm 5 --chg`
+
+
+**Command-Line Arguments**
+
+**Required Arguments**
+- `--idt` *(string)*: Path to the identification file.
+- `--rep` *(string)*: Directory containing spectral data files.
+
+**Optional Arguments**
+#### Input and Output
+- `--pep` *(string, optional)*: Path to the all-peptide file.
+- `--out` *(string, optional)*: Output directory.
+
+#### Processing Settings
+- `--nor` *(bool, default: false)*: Normalize intensity results.
+- `--ppm` *(double, default: 10)*: PPM tolerance.
+- `--iso` *(double, default: 5)*: Isotopic distribution tolerance in ppm.
+- `--int` *(bool, default: false)*: Integrate peak areas (not recommended).
+- `--nis` *(int, default: 2)*: Number of isotopes required to be observed.
+- `--chg` *(bool, default: false)*: Use only precursor charge state.
+- `--thr` *(int, default: -1)*: Number of CPU threads to use.
+
+#### Match Between Runs (MBR) Settings
+- `--mbr` *(bool, default: true)*: Enable match between runs.
+- `--mrt` *(double, default: 1.5)*: Maximum MBR window in minutes.
+- `--rmc` *(bool, default: false)*: Require MS/MS ID in condition.
+- `--pipfdr` *(double, optional)*: FDR cutoff for PIP.
+- `--usepepq` *(bool, default: false)*: Use PEP Q Value to determine peptides to quantify.
+
+#### Bayesian Protein Quantification Settings
+- `--bay` *(bool, default: false)*: Enable Bayesian protein fold-change analysis.
+- `--ctr` *(string, optional)*: Control condition for Bayesian analysis.
+- `--fcc` *(double, default: 0.1)*: Fold-change cutoff for Bayesian analysis.
+- `--mcm` *(int, default: 3000)*: Number of MCMC iterations.
+- `--bur` *(int, default: 1000)*: Number of MCMC burn-in iterations.
+- `--sha` *(bool, default: false)*: Use shared peptides for protein quantification.
+- `--rns` *(int, optional)*: Random seed for Bayesian analysis.
+
+#### License and File System Settings
+- `--sil` *(bool, default: false)*: Silent mode.
+- `--rea` *(bool, default: false)*: Read-only mode (prevents writing to FlashLFQ folder).
+- `--pth` *(bool, default: false)*: Print Thermo's RawFileReader license.
+- `--ath` *(bool, default: false)*: Accept Thermo's RawFileReader license.
+
