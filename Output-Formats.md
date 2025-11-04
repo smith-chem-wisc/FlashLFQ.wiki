@@ -60,6 +60,9 @@ Output file where each row represents the quantification results for a different
 - **Protein Groups** – List of protein accession numbers associated with the protein.
 - **Gene Name** – The gene name associated with the protein.
 - **Organism** – The organism from which the protein originates.
-- **Intensity_<Sample_Name>** – The measured intensity of the protein in a specific sample. Each column corresponds to a different sample.
+- One of the following
+     - **Intensity_<Sample_Name>** - If conditions were not specified and the samples were not fractionated, then the intensity of the protein in each biological replicate is reported. If multiple technical replicates were included, then <Sample_Name> is the file name of the first technical replicate.
+     - **Intensity_<Condition>_<Biological Replicate>** - If conditions were specified or the samples were fractionated, then the intensity of the protein across all technical replicates and/or fractions is summed and reported here. 
+
 
 Each `Intensity_<Sample_Name>` column corresponds to a specific biological replicate (biorep), providing quantitative data for protein analysis
