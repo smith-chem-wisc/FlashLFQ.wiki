@@ -36,7 +36,7 @@ If you are using another search engine and wish to quantify your data with Flash
 * **Organism names** - Organism names are not listed by PeptideShaker.
 
 ## Generic
-The first line of the text file should contain column headers identifying what each column is. For search software that lists decoys and PSMs above 1% FDR, you may want to remove these prior to FlashLFQ analysis. FlashLFQ will probably crash if ambiguous PSMs are passed into it (e.g., a PSM with more than 2 peptides listed in one line).
+The first line of the text file should contain column headers identifying what each column is. For search software that lists decoys and PSMs above 1% FDR, you may want to remove these prior to FlashLFQ analysis. If multiple peptides were matched to the same spectra, each match should be listed on a separate line. FlashLFQ can crash if ambiguous PSMs are passed into it (e.g., a PSM with more than 2 peptides listed in one row/line). 
 
 The following headers are required in the list of MS/MS identifications:
 
@@ -44,9 +44,9 @@ The following headers are required in the list of MS/MS identifications:
 
 * Base Sequence - Should only contain an amino acid sequence (e.g., PEPTIDE and not PEPT[Phosphorylation]IDE
 
-* Full Sequence - Modified sequence. Can contain any characters (e.g., PEPT[Phosphorylation]IDE is fine), but must be consistent between the same peptidoform to get accurate results
+* Full Sequence - Modified sequence. Can contain any characters (e.g., PEPT[Phosphorylation]IDE, SAM[Common Variable:Oxidation on M]PLER), but must be consistent between the same peptidoform to get accurate results. FlashLFQ treats the modified sequence as a unique identifier, but does not attempt to parse the modification.
 
-* Peptide Monoisotopic Mass - Theoretical monoisotopic mass, including modification mass
+* Peptide Monoisotopic Mass - Theoretical monoisotopic mass (i.e., neutral mass), including modification mass
 
 * Scan Retention Time - MS/MS identification scan retention time in minutes
 
@@ -54,4 +54,4 @@ The following headers are required in the list of MS/MS identifications:
 
 * Protein Accession - Protein accession(s) for the peptide. It is important to list all of the parent protein options if you want the "shared peptides" to be accurate. Use the semicolon (;) to delimit different proteins.
 
-[Click here](https://github.com/smith-chem-wisc/FlashLFQ/files/4397717/AllPSMs.txt) to download an example of a Generic format PSM file.
+[Click here](https://github.com/user-attachments/files/23730856/FlashLFQ_Generic_Input_Example.txt) to download an example of a Generic format PSM file.
