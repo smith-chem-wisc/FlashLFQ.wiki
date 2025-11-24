@@ -42,15 +42,15 @@ The following headers are required in the list of MS/MS identifications:
 
 * File Name - With or without file extension (e.g. MyFile or MyFile.mzML)
 
-* Base Sequence - Should only contain an amino acid sequence (e.g., PEPTIDE and not PEPT[Phosphorylation]IDE
+* Base Sequence - Should only contain an amino acid sequence (e.g., "PEPTIDE" and not "PEPT[Phosphorylation]IDE").
 
-* Full Sequence - Modified sequence. Can contain any characters (e.g., PEPT[Phosphorylation]IDE, SAM[Common Variable:Oxidation on M]PLER), but must be consistent between the same peptidoform to get accurate results. FlashLFQ treats the modified sequence as a unique identifier, but does not attempt to parse the modification.
+* Full Sequence - Modified sequence. Can contain any characters (e.g., "PEPT[Phosphorylation]IDE", "SAM[Common Variable:Oxidation on M]PLER"), but must be consistent between the same peptidoform to get accurate results. FlashLFQ treats the modified sequence as a unique identifier, but does not attempt to parse the modification.
 
-* Peptide Monoisotopic Mass - Theoretical monoisotopic mass (i.e., neutral mass), including modification mass
+* Peptide Monoisotopic Mass - Theoretical monoisotopic mass (i.e., neutral mass), including modification mass.
 
-* Scan Retention Time - MS/MS identification scan retention time in minutes
+* Scan Retention Time - MS/MS identification scan retention time in minutes.
 
-* Precursor Charge - Charge of the ion selected for MS/MS resulting in the identification. Use the number only (e.g., "3" and not "+3")
+* Precursor Charge - Charge of the ion selected for MS/MS resulting in the identification. Use the number only (e.g., "3" and not "+3").
 
 * Protein Accession - Protein accession(s) for the peptide. It is important to list all of the parent protein options if you want the "shared peptides" to be accurate. Use the semicolon (;) to delimit different proteins.
 
